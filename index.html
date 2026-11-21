@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A birthday scrapbook for my partner and best friend">
+    <title>For you 💖 — Birthday scrapbook</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+
+    <link rel="stylesheet" href="css/design.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/lock.css">
+</head>
+<body>
+
+    <!-- ========================================
+         LOCK SCREEN
+         ======================================== -->
+    <div id="lockScreen" class="lock-screen" role="dialog" aria-modal="true" aria-label="Birthday surprise locked until December 5th, 2026">
+        <div class="lock-screen__overlay"></div>
+        <div class="lock-screen__bg-overlay" aria-hidden="true">
+            <div id="lockParticles" class="lock-screen__particles"></div>
+            <div id="floatingHearts" class="lock-screen__floating-hearts"></div>
+        </div>
+
+        <div class="lock-screen__content">
+            <div class="lock-screen__greeting">
+                <div class="lock-icon" id="lockIcon">
+                    <svg class="lock-icon__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <svg class="lock-icon__svg unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        <line x1="12" y1="16" x2="12" y2="16"></line>
+                    </svg>
+                </div>
+                <h1 class="lock-screen__title">A little surprise awaits</h1>
+                <p class="lock-screen__subtitle">For my partner, my best friend, my everything 💖</p>
+            </div>
+
+            <div class="countdown" id="countdown" aria-live="polite">
+                <div class="countdown__item">
+                    <span class="countdown__value" id="days">00</span>
+                    <span class="countdown__label">days</span>
+                </div>
+                <div class="countdown__separator">:</div>
+                <div class="countdown__item">
+                    <span class="countdown__value" id="hours">00</span>
+                    <span class="countdown__label">hours</span>
+                </div>
+                <div class="countdown__separator">:</div>
+                <div class="countdown__item">
+                    <span class="countdown__value" id="minutes">00</span>
+                    <span class="countdown__label">mins</span>
+                </div>
+                <div class="countdown__separator">:</div>
+                <div class="countdown__item">
+                    <span class="countdown__value" id="seconds">00</span>
+                    <span class="countdown__label">secs</span>
+                </div>
+            </div>
+
+            <div class="music-player" id="musicPlayer" role="group" aria-label="Music player">
+                <div class="music-player__vinyl" id="vinyl" aria-hidden="true">
+                    <div class="music-player__vinyl-disc"></div>
+                    <div class="music-player__vinyl-center"></div>
+                    <div class="music-player__vinyl-arm" id="vinylArm"></div>
+                </div>
+                <div class="music-player__info">
+                    <div class="music-player__track" id="currentTrack" aria-live="polite">ranjha vey</div>
+                    <div class="music-player__artist" id="currentArtist">For you 💖</div>
+                </div>
+                <div class="music-player__controls">
+                    <button type="button" class="music-player__btn music-player__btn--prev" id="btnPrev" aria-label="Previous track">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5-6l8.5 6-8.5 6V6z"/></svg>
+                    </button>
+                    <button type="button" class="music-player__btn music-player__btn--play" id="btnPlay" aria-label="Play music">
+                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <button type="button" class="music-player__btn music-player__btn--next" id="btnNext" aria-label="Next track">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                    </button>
+                </div>
+                <div class="music-player__progress" id="musicProgress" role="slider" tabindex="0"
+                     aria-label="Seek through the song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="music-player__progress-bar" id="progressBar">
+                        <div class="music-player__progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <div class="music-player__time">
+                    <span id="currentTime">0:00</span>
+                    <span id="totalTime">0:00</span>
+                </div>
+                <button type="button" class="music-player__playlist-toggle" id="playlistToggle" aria-label="Show playlist" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="music-player__playlist" id="playlist">
+                    <h4 class="music-player__playlist-title">Birthday playlist</h4>
+                    <ul class="music-player__playlist-list" id="playlistList"></ul>
+                </div>
+            </div>
+
+            <p class="music-hint">🎵 Play something while you wait</p>
+
+            <p class="lock-screen__note">
+                This unlocks on <strong>December 5th, 2026</strong> 🗓️<br>
+                <span class="heartbeat">💓</span> Made with love for you
+            </p>
+
+            <!-- Dev access -->
+            <div class="dev-access" id="devAccess" hidden>
+                <div class="dev-access__card">
+                    <h3 class="dev-access__title">Developer access</h3>
+                    <p class="dev-access__hint">Enter password to unlock early</p>
+                    <input type="password" id="devPasswordInput" placeholder="Password…" autocomplete="off" autocapitalize="none" spellcheck="false">
+                    <div class="dev-access__actions">
+                        <button type="button" class="dev-btn dev-btn--submit" id="devBtnSubmit">Unlock</button>
+                        <button type="button" class="dev-btn dev-btn--cancel" id="devBtnCancel">Cancel</button>
+                    </div>
+                    <p class="dev-access__error" id="devAccessError" role="alert" hidden>Incorrect password</p>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="dev-heart-btn" id="devHeartBtn" aria-label="Developer access" title="Developer access">💖</button>
+    </div>
+
+    <!-- ========================================
+         MAIN CONTENT
+         ======================================== -->
+    <main id="mainContent" class="main-content" hidden>
+        <header class="hero">
+            <div class="hero__inner">
+                <div class="hero__badge">🎂 Birthday scrapbook 🎂</div>
+                <h1 class="hero__title">
+                    To my partner,<br>
+                    <span class="hero__title--highlight">my best friend</span>
+                </h1>
+                <p class="hero__subtitle">December 5th, 2026 — a day to celebrate you</p>
+            </div>
+        </header>
+
+        <section class="gallery-section" id="gallerySection" aria-label="Photo gallery">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">Our memories</h2>
+                    <p class="section-subtitle">Moments I’ll treasure forever 📸</p>
+                </header>
+                <div class="gallery" id="gallery" role="list">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section class="notes-section" id="notesSection" aria-label="Birthday wishes">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">From my heart</h2>
+                    <p class="section-subtitle">Words can barely hold how much you mean to me 💌</p>
+                </header>
+                <div class="notes-grid" id="notesGrid">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section class="gift-section" id="giftSection" aria-label="Special gift">
+            <div class="container">
+                <div class="gift-card">
+                    <div class="gift-card__icon">📚</div>
+                    <h3 class="gift-card__title">Your ultimate gift</h3>
+                    <p class="gift-card__description">A book that reminds me of us — click to open</p>
+                    <a href="https://drive.google.com/your-ebook-link-here" class="gift-card__btn" id="ebookLink" target="_blank" rel="noopener noreferrer">
+                        Open your gift 🎁
+                    </a>
+                    <p class="gift-card__status" id="giftStatus" role="status" hidden></p>
+                    <p class="gift-card__note">Your partner &amp; best friend 💖</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <p class="footer__love">With all my love, always 💖</p>
+                <p class="footer__signature">— Your partner &amp; best friend</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden>
+        <button class="lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
+        <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous">‹</button>
+        <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next">›</button>
+        <div class="lightbox__content">
+            <img class="lightbox__image" id="lightboxImage" src="" alt="">
+            <div class="lightbox__caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <script src="js/utils.js"></script>
+    <script src="js/music-player.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/lock-screen.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

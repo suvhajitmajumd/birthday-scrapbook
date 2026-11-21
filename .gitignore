@@ -1,0 +1,21 @@
+# Music binaries — too large for git; add your own MP3s here
+/music/*.mp3
+!/music/manifest.json
+
+# Node / Python / build artifacts
+node_modules/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs
+*.log
+debug.log
