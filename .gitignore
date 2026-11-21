@@ -1,5 +1,4 @@
 # Music binaries — too large for git; add your own MP3s here
-/music/*.mp3
 !/music/manifest.json
 
 # Node / Python / build artifacts
