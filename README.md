@@ -20,17 +20,19 @@ birthday-scrapbook/
 ├── index.html              # Main HTML file
 ├── README.md               # This file
 ├── css/
-│   ├── main.css            # Global styles & variables
-│   ├── lock-screen.css     # Lock screen animations
-│   ├── music-player.css    # Vinyl player styles
-│   ├── gallery.css         # Gallery & lightbox
-│   └── notes.css           # Notes section styles
+│   ├── design.css          # Tokens, base, typography
+│   ├── components.css      # Gallery, notes, gift, lightbox, music, EPUB viewer
+│   └── lock.css            # Lock screen, dev access, animations
 ├── js/
 │   ├── utils.js            # Utility functions
+│   ├── epub-viewer.js      # Built-in EPUB reader (epub.js)
 │   ├── music-player.js     # Music player logic
 │   ├── gallery.js          # Gallery & lightbox logic
 │   ├── lock-screen.js      # Countdown & unlock logic
 │   └── main.js             # Main config & initialization
+├── ebooks/
+│   ├── README.md           # How to add your .epub gift
+│   └── (add your .epub file here)
 ├── images/
 │   ├── manifest.json       # Photo gallery configuration
 │   └── (add your photos here)
@@ -119,20 +121,37 @@ notes: [
 - **promise** 🤝 - Magenta accent, for commitments
 - **wish** ⭐ - Gold accent, for birthday wishes
 
-### 📚 Update Ebook Link
-Edit `CONFIG.ebookLink` in `js/main.js`:
+### 📖 Add Your Ebook Gift
+
+Place your `.epub` file in the `/ebooks` folder and set its path in `js/main.js`:
+
 ```javascript
-ebookLink: 'https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing'
+const CONFIG = {
+    ebookPath: 'ebooks/your-gift.epub',
+    ebookTitle: 'Your Gift Title',
+    // ...
+};
 ```
-**Tip:** In Google Drive, right-click file → Share → "Anyone with link" → Copy link
+
+When your partner clicks **"Read your gift 📖"** on the gift card, a built-in EPUB reader (powered by [epub.js](https://github.com/futurepress/epub.js)) opens right in the scrapbook — no Google Drive link needed.
+
+**How to create an EPUB file:**
+- **Word / Pages / Google Docs**: File → Download → EPUB Publication (.epub)
+- **Calibre** (free): Convert any book or PDF to EPUB format
+- **Sigil** (free): Dedicated EPUB editor for writing your own
+
+Keep the file under ~20 MB for smooth loading on mobile phones.
 
 ### 🎨 Change Colors
-Edit CSS variables in `css/main.css`:
+Edit CSS variables in `css/design.css`:
 ```css
 :root {
-  --magenta: #D63384;        /* Primary magenta */
-  --baby-pink: #FCE4EC;      /* Soft pink backgrounds */
-  --royal-blue: #2E3B8C;     /* Deep blue accents */
+  --color-accent: #D63384;   /* Magenta — primary actions only */
+  --color-secondary: #2E3B8C; /* Royal blue — emphasis, secondary */
+  --color-base: #FAF0F5;     /* Baby pink — background */
+  --color-base-inverse: #2D1B2E; /* Deep plum — text on light */
+  --color-muted: #8C7A8C;    /* Dusty mauve — secondary text */
+  --color-border: #E8D4DD;   /* Soft pink border */
   /* ... more variables */
 }
 ```

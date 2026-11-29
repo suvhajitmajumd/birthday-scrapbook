@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/lock.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/epubjs@latest/dist/epub.min.js"></script>
 </head>
 <body>
 
@@ -178,8 +180,8 @@
                     <div class="gift-card__icon">📚</div>
                     <h3 class="gift-card__title">Your ultimate gift</h3>
                     <p class="gift-card__description">A book that reminds me of us — click to open</p>
-                    <a href="https://drive.google.com/your-ebook-link-here" class="gift-card__btn" id="ebookLink" target="_blank" rel="noopener noreferrer">
-                        Open your gift 🎁
+                    <a href="#" class="gift-card__btn" id="ebookLink" target="_blank" rel="noopener noreferrer">
+                        Read your gift 📖
                     </a>
                     <p class="gift-card__status" id="giftStatus" role="status" hidden></p>
                     <p class="gift-card__note">Your partner &amp; best friend 💖</p>
@@ -206,9 +208,46 @@
         </div>
     </div>
 
+    <!-- EPUB Viewer -->
+    <div class="epub-viewer" id="epubViewer" role="dialog" aria-modal="true" aria-label="Ebook reader" hidden>
+        <button type="button" class="epub-viewer__close" id="epubViewerClose" aria-label="Close reader">✕</button>
+
+        <div class="epub-viewer__header">
+            <h3 class="epub-viewer__title" id="epubViewerTitle">Reading</h3>
+            <p class="epub-viewer__author" id="epubViewerAuthor"></p>
+        </div>
+
+        <div class="epub-viewer__content" id="epubViewerContent"></div>
+
+        <div class="epub-viewer__footer">
+            <div class="epub-viewer__nav">
+                <button type="button" class="epub-viewer__btn epub-viewer__btn--prev" id="epubViewerPrev" aria-label="Previous page">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="epub-viewer__btn epub-viewer__btn--toc" id="epubViewerToc" aria-label="Table of contents">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M4.93 4.93l2.83 2.83M19.07 19.07l2.83-2.83M4.93 19.07l2.83-2.83M19.07 4.93l-2.83 2.83"/></svg>
+                </button>
+                <button type="button" class="epub-viewer__btn epub-viewer__btn--bookmark" id="epubViewerBookmark" aria-label="Bookmark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <button type="button" class="epub-viewer__btn epub-viewer__btn--next" id="epubViewerNext" aria-label="Next page">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="epub-viewer__progress-wrap">
+                <span class="epub-viewer__progress-label" id="epubViewerProgressLabel">0%</span>
+                <div class="epub-viewer__progress-bar">
+                    <div class="epub-viewer__progress-fill" id="epubViewerProgressFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <audio id="audioPlayer" preload="metadata"></audio>
 
     <script src="js/utils.js"></script>
+    <script src="js/epub-viewer.js"></script>
+    <script src="js/music-player.js"></script>
     <script src="js/music-player.js"></script>
     <script src="js/gallery.js"></script>
     <script src="js/lock-screen.js"></script>
