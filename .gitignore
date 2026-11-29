@@ -1,7 +1,7 @@
 # Media binaries — too large for git; add your own files here
 /music/*.mp3
 !/music/manifest.json
-/ebooks/*.epub
+
 
 # Node / Python / build artifacts
 node_modules/

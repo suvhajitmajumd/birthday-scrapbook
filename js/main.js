@@ -3,11 +3,10 @@
    ======================================== */
 
 const CONFIG = {
-    partnerName: 'My Love',
+    partnerName: 'Ritu',
     yourName: 'Me',
     unlockDate: '2026-12-05',
-    ebookPath: 'ebooks/my-gift.epub',
-    ebookTitle: 'Your Gift',
+    ebookLink: 'https://drive.google.com/file/d/1z2VYh76lMFUTvb8d9oAUR45z7DnwVCmB/view?usp=sharing',
 
     notes: [
         {
@@ -82,7 +81,7 @@ Happy Birthday, my love! 🎂💖`,
 (() => {
     'use strict';
 
-    const EBOOK_PLACEHOLDER = 'ebooks/my-gift.epub';
+    const EBOOK_PLACEHOLDER = 'https://drive.google.com/your-ebook-link-here';
     let initialized = false;
 
     const init = () => {
@@ -92,14 +91,14 @@ Happy Birthday, my love! 🎂💖`,
         document.title = `For ${CONFIG.partnerName} 💖 — Birthday scrapbook`;
 
         setupNotes();
-        setupEbookViewer();
+        setupEbookLink();
 
         document.addEventListener('scrapbook:unlocked', () => {
             console.log('🔓 Scrapbook unlocked!');
         });
 
-        if (!CONFIG.ebookPath || CONFIG.ebookPath === EBOOK_PLACEHOLDER) {
-            console.warn('📚 Ebook not set yet — place your .epub file in /ebooks and update CONFIG.ebookPath in js/main.js.');
+        if (CONFIG.ebookLink === EBOOK_PLACEHOLDER) {
+            console.warn('📚 Gift link not set yet — update CONFIG.ebookLink in js/main.js.');
         }
 
         console.log('💖 Birthday Scrapbook initialized!');
@@ -154,33 +153,26 @@ Happy Birthday, my love! 🎂💖`,
         </div>
     `;
 
-    const setupEbookViewer = () => {
+    const setupEbookLink = () => {
         const link = document.getElementById('ebookLink');
         if (!link) return;
 
-        // Initialize the epub viewer with the configured ebook path
-        EpubViewer.init(CONFIG.ebookPath, CONFIG.ebookTitle || 'Your Gift');
-
-        if (!CONFIG.ebookPath || CONFIG.ebookPath === EBOOK_PLACEHOLDER) {
+        if (!CONFIG.ebookLink || CONFIG.ebookLink === EBOOK_PLACEHOLDER) {
             link.href = '#';
             link.setAttribute('aria-disabled', 'true');
             link.classList.add('gift-card__btn--pending');
-            link.textContent = 'Ebook coming soon 📚';
+            link.textContent = 'Gift link coming soon 🎁';
             link.addEventListener('click', (event) => {
                 event.preventDefault();
                 const status = document.getElementById('giftStatus');
                 if (!status) return;
                 status.hidden = false;
-                status.textContent = 'Add your .epub file to /ebooks and set CONFIG.ebookPath in js/main.js.';
+                status.textContent = 'Add your Google Drive link to CONFIG.ebookLink in js/main.js.';
             });
             return;
         }
 
-        link.href = '#';
-        link.addEventListener('click', (event) => {
-            event.preventDefault();
-            EpubViewer.open();
-        });
+        link.href = CONFIG.ebookLink;
     };
 
     if (document.readyState === 'loading') {
