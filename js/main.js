@@ -4,7 +4,7 @@
 
 const CONFIG = {
     partnerName: 'Ritu',
-    yourName: 'Me',
+    yourName: 'Your Golu',
     unlockDate: '2026-12-05',
     ebookLink: 'https://drive.google.com/file/d/1z2VYh76lMFUTvb8d9oAUR45z7DnwVCmB/view?usp=sharing',
 
