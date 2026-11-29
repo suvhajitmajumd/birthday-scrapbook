@@ -6,8 +6,7 @@ const CONFIG = {
     partnerName: 'My Love',
     yourName: 'Me',
     unlockDate: '2026-12-05',
-    ebookPath: 'ebooks/my-gift.epub',
-    ebookTitle: 'Your Gift',
+    ebookLink: 'https://drive.google.com/your-ebook-link-here',
 
     notes: [
         {
