@@ -171,6 +171,7 @@
                 <div class="notes-grid" id="notesGrid">
                     <!-- populated by JS -->
                 </div>
+                <p class="notes-hint">Tap a note to read the whole thing 💌</p>
             </div>
         </section>
 
@@ -208,11 +209,40 @@
         </div>
     </div>
 
+    <!-- Note reader — opens a note as a full-screen letter -->
+    <div class="note-viewer" id="noteViewer" role="dialog" aria-modal="true" aria-label="Note" hidden>
+        <div class="note-viewer__backdrop" data-close="true"></div>
+        <article class="letter">
+            <button type="button" class="letter__close" id="letterClose" aria-label="Close note">✕</button>
+
+            <header class="letter__header">
+                <p class="letter__type">
+                    <span class="letter__type-icon" id="letterIcon" aria-hidden="true">✉️</span>
+                    <span id="letterType">Letter</span>
+                </p>
+                <h2 class="letter__title" id="letterTitle">A note for you</h2>
+                <time class="letter__date" id="letterDate"></time>
+            </header>
+
+            <div class="letter__body" id="letterBody"></div>
+
+            <footer class="letter__footer">
+                <p class="letter__author" id="letterAuthor">— Me</p>
+                <nav class="letter__nav" aria-label="Move between notes">
+                    <button type="button" class="letter__nav-btn" id="letterPrev" aria-label="Previous note">‹</button>
+                    <span class="letter__counter" id="letterCounter">1 / 1</span>
+                    <button type="button" class="letter__nav-btn" id="letterNext" aria-label="Next note">›</button>
+                </nav>
+            </footer>
+        </article>
+    </div>
+
     <audio id="audioPlayer" preload="metadata"></audio>
 
     <script src="js/utils.js"></script>
     <script src="js/music-player.js"></script>
     <script src="js/gallery.js"></script>
+    <script src="js/notes.js"></script>
     <script src="js/lock-screen.js"></script>
     <script src="js/main.js"></script>
 </body>

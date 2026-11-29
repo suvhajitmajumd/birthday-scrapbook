@@ -8,6 +8,9 @@ const CONFIG = {
     unlockDate: '2026-12-05',
     ebookLink: 'https://drive.google.com/file/d/1z2VYh76lMFUTvb8d9oAUR45z7DnwVCmB/view?usp=sharing',
 
+    /* ===== Notes — shown as cards, opened as full-screen letters =====
+       fields: type (letter | memory | promise | wish), title, date, text,
+               image + imageCaption (optional), author (optional)          */
     notes: [
         {
             type: 'letter',
@@ -90,7 +93,9 @@ Happy Birthday, my love! 🎂💖`,
 
         document.title = `For ${CONFIG.partnerName} 💖 — Birthday scrapbook`;
 
-        setupNotes();
+        // Notes (cards + full-screen letter reader) live in js/notes.js
+        if (window.Notes) window.Notes.init(CONFIG.notes);
+
         setupEbookLink();
 
         document.addEventListener('scrapbook:unlocked', () => {
@@ -104,57 +109,6 @@ Happy Birthday, my love! 🎂💖`,
         console.log('💖 Birthday Scrapbook initialized!');
         console.log('📝 Edit js/main.js CONFIG to customize your scrapbook');
     };
-
-    const setupNotes = () => {
-        const notesGrid = document.getElementById('notesGrid');
-        if (!notesGrid) return;
-
-        notesGrid.innerHTML = CONFIG.notes.length > 0
-            ? CONFIG.notes.map(createNoteCard).join('')
-            : createEmptyNotesState();
-    };
-
-    const createNoteCard = (note, index) => {
-        const type = String(note.type || 'letter');
-        const title = String(note.title || '');
-        const text = String(note.text || '');
-        const date = note.date ? Utils.formatDate(note.date) : '';
-        const imageHtml = note.image
-            ? `<div class="note-card__image">
-                 <img src="${Utils.escapeHtml(note.image)}" alt="${Utils.escapeHtml(title)}" loading="lazy">
-                 ${note.imageCaption ? `<div class="note-card__image-caption">${Utils.escapeHtml(note.imageCaption)}</div>` : ''}
-               </div>`
-            : '';
-
-        return `
-            <article class="note-card note-card--${Utils.escapeHtml(type)}" data-note-index="${index}">
-                <div class="note-card__type">
-                    <span class="note-card__type-icon">${getTypeIcon(type)}</span>
-                    <span>${capitalize(type)}</span>
-                </div>
-                ${title ? `<h3 class="note-card__title">${Utils.escapeHtml(title)}</h3>` : ''}
-                ${date ? `<time class="note-card__date" datetime="${Utils.escapeHtml(note.date)}">${date}</time>` : ''}
-                <div class="note-card__text">${Utils.escapeHtml(text)}</div>
-                ${imageHtml}
-                <div class="note-card__author">— ${Utils.escapeHtml(CONFIG.yourName)}</div>
-            </article>
-        `;
-    };
-
-    const getTypeIcon = (type) => {
-        const icons = { letter: '✉️', memory: '📸', promise: '🤝', wish: '⭐' };
-        return icons[type] || '💖';
-    };
-
-    const capitalize = (value) => value.charAt(0).toUpperCase() + value.slice(1);
-
-    const createEmptyNotesState = () => `
-        <div class="notes-empty" role="status">
-            <div class="notes-empty__icon">💌</div>
-            <h3>No notes yet</h3>
-            <p>Edit <strong>js/main.js</strong> → <code>CONFIG.notes</code> to add your birthday wishes.</p>
-        </div>
-    `;
 
     const setupEbookLink = () => {
         const link = document.getElementById('ebookLink');
