@@ -82,6 +82,8 @@ const Gallery = (() => {
 
         elements.gallery.innerHTML = state.images.map((image, index) => {
             const title = image.title || `Photo ${index + 1}`;
+            const caption = image.caption || '';
+            const date = image.date ? Utils.formatDate(image.date) : '';
             return `
                 <article class="gallery-item" data-index="${index}" role="listitem" tabindex="0"
                          aria-label="${Utils.escapeHtml(title)}">
@@ -89,7 +91,11 @@ const Gallery = (() => {
                          src="${Utils.escapeHtml(image.thumb || image.src)}"
                          alt="${Utils.escapeHtml(title)}"
                          loading="lazy">
-                    <div class="gallery-item__caption">${Utils.escapeHtml(title)}</div>
+                    <div class="gallery-item__caption">
+                        ${title ? `<div class="gallery-item__title">${Utils.escapeHtml(title)}</div>` : ''}
+                        ${caption ? `<div class="gallery-item__subtitle">${Utils.escapeHtml(caption)}</div>` : ''}
+                        ${date ? `<div class="gallery-item__date">${date}</div>` : ''}
+                    </div>
                 </article>
             `;
         }).join('');

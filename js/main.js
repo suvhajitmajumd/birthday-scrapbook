@@ -120,7 +120,10 @@ Happy Birthday, my love! 🎂💖`,
         const text = String(note.text || '');
         const date = note.date ? Utils.formatDate(note.date) : '';
         const imageHtml = note.image
-            ? `<div class="note-card__image"><img src="${Utils.escapeHtml(note.image)}" alt="${Utils.escapeHtml(title)}" loading="lazy"></div>`
+            ? `<div class="note-card__image">
+                 <img src="${Utils.escapeHtml(note.image)}" alt="${Utils.escapeHtml(title)}" loading="lazy">
+                 ${note.imageCaption ? `<div class="note-card__image-caption">${Utils.escapeHtml(note.imageCaption)}</div>` : ''}
+               </div>`
             : '';
 
         return `
