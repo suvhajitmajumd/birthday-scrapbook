@@ -1,60 +1,66 @@
 {
-  "images": [
-    {
-      "src": "images/1787576105303.png",
-      "thumb": "images/1787576105303.png",
-      "title": "Our first date",
-      "date": "2024-02-14",
-      "caption": "Where it all began 💕"
-    },
-    {
-      "src": "images/IMG-20260529-WA0041.jpg",
-      "thumb": "images/IMG-20260529-WA0041.jpg",
-      "title": "Anniversary trip",
-      "date": "2025-02-14",
-      "caption": "One year together! 🎉"
-    },
-    {
-      "src": "images/IMG-20260821-WA0007.jpg",
-      "thumb": "images/IMG-20260821-WA0007.jpg",
-      "title": "Coffee date",
-      "date": "2025-10-22",
-      "caption": "Our favorite cafe ☕"
-    },
-    {
-      "src": "images/IMG-20261108-WA0006.jpg",
-      "thumb": "images/IMG-20261108-WA0006.jpg",
-      "title": "Sunset walk",
-      "date": "2025-11-03",
-      "caption": "Chasing sunsets together 🌅"
-    },
-    {
-      "src": "images/IMG_20261010_024509_071.jpg",
-      "thumb": "images/IMG_20261010_024509_071.jpg",
-      "title": "Cozy night in",
-      "date": "2025-11-28",
-      "caption": "Movie night and popcorn 🍿"
-    },
-    {
-      "src": "images/IMG_20261021_073216_640.jpg",
-      "thumb": "images/IMG_20261021_073216_640.jpg",
-      "title": "Just us",
-      "date": "2026-01-15",
-      "caption": "No occasion needed 💖"
-    },
-    {
-      "src": "images/IMG_20261108_232243_348.jpg",
-      "thumb": "images/IMG_20261108_232243_348.jpg",
-      "title": "Random Tuesday",
-      "date": "2025-07-15",
-      "caption": "Just because moments are the best ✨"
-    },
-    {
-      "src": "images/IMG_20261108_232243_689.jpg",
-      "thumb": "images/IMG_20261108_232243_689.jpg",
-      "title": "Your birthday last year",
-      "date": "2025-12-05",
-      "caption": "Can't believe it's been a year! 🎂"
-    }
-  ]
+  "galleries": {
+    "Cute You": [
+      {
+        "src": "images/IMG-20260821-WA0007.jpg",
+        "thumb": "images/IMG-20260821-WA0007.jpg",
+        "title": "Coffee date",
+        "date": "2025-10-22",
+        "caption": "Our favorite cafe ☕"
+      },
+      {
+        "src": "images/IMG_20261021_073216_640.jpg",
+        "thumb": "images/IMG_20261021_073216_640.jpg",
+        "title": "Just us",
+        "date": "2026-01-15",
+        "caption": "No occasion needed 💖"
+      },
+      {
+        "src": "images/IMG_20261108_232243_348.jpg",
+        "thumb": "images/IMG_20261108_232243_348.jpg",
+        "title": "Random Tuesday",
+        "date": "2025-07-15",
+        "caption": "Just because moments are the best ✨"
+      }
+    ],
+    "Us Together": [
+      {
+        "src": "images/1787576105303.png",
+        "thumb": "images/1787576105303.png",
+        "title": "Our first date",
+        "date": "2024-02-14",
+        "caption": "Where it all began 💕"
+      },
+      {
+        "src": "images/IMG-20260529-WA0041.jpg",
+        "thumb": "images/IMG-20260529-WA0041.jpg",
+        "title": "Anniversary trip",
+        "date": "2025-02-14",
+        "caption": "One year together! 🎉"
+      },
+      {
+        "src": "images/IMG_20261108_232243_689.jpg",
+        "thumb": "images/IMG_20261108_232243_689.jpg",
+        "title": "Your birthday last year",
+        "date": "2025-12-05",
+        "caption": "Can't believe it's been a year! 🎂"
+      }
+    ],
+    "My Fav Ones": [
+      {
+        "src": "images/IMG-20261108-WA0006.jpg",
+        "thumb": "images/IMG-20261108-WA0006.jpg",
+        "title": "Sunset walk",
+        "date": "2025-11-03",
+        "caption": "Chasing sunsets together 🌅"
+      },
+      {
+        "src": "images/IMG_20261010_024509_071.jpg",
+        "thumb": "images/IMG_20261010_024509_071.jpg",
+        "title": "Cozy night in",
+        "date": "2025-11-28",
+        "caption": "Movie night and popcorn 🍿"
+      }
+    ]
+  }
 }

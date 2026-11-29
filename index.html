@@ -148,24 +148,29 @@
             </div>
         </header>
 
-        <!-- Collage cover image (replace images/collage.jpg with your own collage) -->
+        <!-- Collage cover — uses images/collage.jpg if present, otherwise builds one from the photos -->
         <section class="gallery-cover-section" aria-label="Photo gallery cover">
             <div class="container">
-                <img class="gallery-cover" id="galleryCover" src="images/collage.jpg" alt="Our photo collage" loading="lazy">
+                <div class="gallery-cover" id="galleryCover"></div>
                 <h2 class="gallery-cover-title">Our memories</h2>
                 <p class="gallery-cover-subtitle">Moments I’ll treasure forever 📸</p>
             </div>
         </section>
 
-        <!-- Gallery — always visible with hover nav buttons -->
+        <!-- Album buttons — click one to open that album as a slideshow -->
+        <section class="gallery-category-section" aria-label="Photo albums">
+            <div class="container">
+                <div class="category-buttons" id="categoryButtons"></div>
+            </div>
+        </section>
+
+        <!-- Gallery grid — always visible -->
         <section class="gallery-section" id="gallerySection" aria-label="Photo gallery">
             <div class="container">
                 <div class="gallery" id="gallery" role="list">
                     <!-- populated by JS -->
                 </div>
-                <!-- Gallery nav buttons (appear on hover) -->
-                <button type="button" class="gallery-nav gallery-nav--prev" id="galleryNavPrev" aria-label="Previous photo">‹</button>
-                <button type="button" class="gallery-nav gallery-nav--next" id="galleryNavNext" aria-label="Next photo">›</button>
+                <p class="gallery-hint">Tap any photo to see it full size 💗</p>
             </div>
         </section>
 
