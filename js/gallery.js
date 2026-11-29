@@ -31,21 +31,10 @@ const Gallery = (() => {
         loadImages();
     };
 
-    const toggleGallery = () => {
-        const isOpen = !elements.gallerySection.hidden;
-        if (isOpen) {
-            elements.gallerySection.hidden = true;
-            elements.galleryTriggerBtn.setAttribute('aria-expanded', 'false');
-        } else {
-            elements.gallerySection.hidden = false;
-            elements.galleryTriggerBtn.setAttribute('aria-expanded', 'true');
-        }
-    };
-
     const cacheElements = () => {
         elements = {
-            galleryTriggerBtn: document.getElementById('galleryTriggerBtn'),
-            gallerySection: document.getElementById('gallerySection'),
+            galleryNavPrev: document.getElementById('galleryNavPrev'),
+            galleryNavNext: document.getElementById('galleryNavNext'),
             gallery: document.getElementById('gallery'),
             lightbox: document.getElementById('lightbox'),
             lightboxImage: document.getElementById('lightboxImage'),
@@ -203,7 +192,8 @@ const Gallery = (() => {
     };
 
     const bindEvents = () => {
-        elements.galleryTriggerBtn?.addEventListener('click', toggleGallery);
+        elements.galleryNavPrev?.addEventListener('click', () => navigateGallery(-1));
+        elements.galleryNavNext?.addEventListener('click', () => navigateGallery(1));
         elements.lightboxClose?.addEventListener('click', close);
         elements.lightboxPrev?.addEventListener('click', () => navigate(-1));
         elements.lightboxNext?.addEventListener('click', () => navigate(1));
@@ -235,6 +225,13 @@ const Gallery = (() => {
             const diff = touchStartX - event.changedTouches[0].clientX;
             if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
         });
+    };
+
+    const navigateGallery = (direction) => {
+        const gallery = elements.gallery;
+        if (!gallery) return;
+        const scrollAmount = direction > 0 ? gallery.clientHeight * 0.7 : -gallery.clientHeight * 0.7;
+        gallery.scrollBy({ top: scrollAmount, behavior: 'smooth' });
     };
 
     return { init, open, close };

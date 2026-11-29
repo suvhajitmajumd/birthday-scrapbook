@@ -152,46 +152,123 @@
     .gallery-item:hover { transform: rotate(0deg) scale(1.02); }
 }
 
-/* Gallery trigger button — compact, opens gallery on click */
-.gallery-trigger-section {
-    padding: var(--space-lg) 0;
+/* Gallery cover image (collage) — replace images/collage.jpg with your own collage */
+.gallery-cover-section {
+    padding: var(--space-lg) 0 var(--space-xl);
     text-align: center;
 }
 
-.gallery-trigger-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-sm) var(--space-lg);
-    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
-    color: #ffffff;
-    border: none;
-    border-radius: 999px;
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: var(--shadow-soft);
-    transition: all var(--transition-base);
+.gallery-cover {
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-strong);
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
 }
 
-.gallery-trigger-btn:hover {
-    transform: translateY(-2px);
+.gallery-cover-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--color-base-inverse);
+    margin: var(--space-lg) 0 var(--space-sm);
+    text-align: center;
+}
+
+.gallery-cover-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-muted);
+    font-style: italic;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Gallery section — relative positioning for nav overlays */
+.gallery-section {
+    position: relative;
+    padding-bottom: var(--space-xl);
+}
+
+/* Gallery nav buttons — hover overlays */
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--color-base-inverse);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-soft);
+    transition: all var(--transition-base);
+    opacity: 0;
+    z-index: 5;
+}
+
+.gallery-nav--prev {
+    left: -28px;
+}
+
+.gallery-nav--next {
+    right: -28px;
+}
+
+.gallery-nav:hover {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.1);
     box-shadow: 0 0 25px rgba(214, 51, 132, 0.35);
 }
 
-.gallery-trigger-btn:active {
-    transform: scale(0.96);
+.gallery-nav:active {
+    transform: translateY(-50%) scale(0.95);
 }
 
-.gallery-trigger-btn svg {
-    width: 20px;
-    height: 20px;
+.gallery-nav:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
 }
 
-.gallery-trigger-btn[aria-expanded="true"] {
-    background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+/* Show nav buttons on gallery hover */
+.gallery-section:hover .gallery-nav {
+    opacity: 1;
 }
+
+.gallery-section:hover .gallery-nav--prev {
+    left: 0;
+}
+
+.gallery-section:hover .gallery-nav--next {
+    right: 0;
+}
+
+/* Hide nav buttons when there's only one photo or no photos */
+.gallery-section:hover .gallery-nav--prev:disabled,
+.gallery-section:hover .gallery-nav--next:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
+
+.gallery-section:hover .gallery-nav--prev:disabled:hover,
+.gallery-section:hover .gallery-nav--next:disabled:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--color-base-inverse);
+    transform: translateY(-50%) scale(1);
+    box-shadow: var(--shadow-soft);
+}
+
+/* Remove trigger button styles — replaced by collage cover */
 
 .gallery-placeholder {
     text-align: center;
