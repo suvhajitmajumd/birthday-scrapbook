@@ -1,28 +1,23 @@
 /* ========================================
-   GALLERY.JS — Albums, collage cover, photo viewer
-   Layout inspired by Birthday-2.0, restyled for this scrapbook
+   GALLERY.JS — Collage grid + photo slideshow
+   Tap a photo in the grid to open it full size, then use ‹ › to browse.
    ======================================== */
 
 const Gallery = (() => {
     'use strict';
 
     const FALLBACK_IMAGE = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-            <rect width="400" height="500" fill="#FCE4EC"/>
-            <text x="200" y="250" text-anchor="middle" dominant-baseline="middle"
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+            <rect width="400" height="400" fill="#FCE4EC"/>
+            <text x="200" y="200" text-anchor="middle" dominant-baseline="middle"
                   font-family="Georgia, serif" font-size="42" fill="#D63384">📷</text>
-            <text x="200" y="300" text-anchor="middle" dominant-baseline="middle"
+            <text x="200" y="250" text-anchor="middle" dominant-baseline="middle"
                   font-family="Arial, sans-serif" font-size="16" fill="#8C7A8C">Photo coming soon</text>
         </svg>
     `);
 
-    const COLLAGE_SRC = 'images/collage.jpg';
-
     const state = {
-        albums: {},        // { albumName: [photo, ...] }
-        keys: [],
-        photos: [],        // photos currently shown in the viewer
-        albumLabel: '',
+        photos: [],
         index: 0,
         lightboxOpen: false
     };
@@ -41,8 +36,6 @@ const Gallery = (() => {
 
     const cacheElements = () => {
         elements = {
-            cover: document.getElementById('galleryCover'),
-            categoryButtons: document.getElementById('categoryButtons'),
             gallery: document.getElementById('gallery'),
             lightbox: document.getElementById('lightbox'),
             lightboxImage: document.getElementById('lightboxImage'),
@@ -65,110 +58,25 @@ const Gallery = (() => {
             console.warn('📸 Could not read images/manifest.json.', error);
         }
 
-        state.albums = normalizeAlbums(raw);
-        state.keys = Object.keys(state.albums);
-
-        renderCover(allPhotos());
-        renderCategoryButtons();
+        state.photos = normalizePhotos(raw);
         renderGrid();
     };
 
-    const normalizeAlbums = (data) => {
-        const albums = {};
+    const normalizePhotos = (data) => {
+        const isPhoto = (photo) => photo && typeof photo.src === 'string' && photo.src.trim();
 
-        const add = (name, list) => {
-            if (!Array.isArray(list)) return;
-            const photos = list.filter((photo) => photo && typeof photo.src === 'string' && photo.src.trim());
-            if (photos.length) albums[name] = photos;
-        };
+        if (Array.isArray(data)) return data.filter(isPhoto);
 
-        if (Array.isArray(data)) {
-            add('Photos', data);
-        } else if (data && typeof data === 'object') {
-            const source = data.galleries || data.albums;
-            if (source && typeof source === 'object') {
-                Object.entries(source).forEach(([name, list]) => add(name, list));
-            } else if (Array.isArray(data.images)) {
-                add('Photos', data.images);
+        if (data && typeof data === 'object') {
+            if (Array.isArray(data.images)) return data.images.filter(isPhoto);
+
+            const grouped = data.galleries || data.albums;
+            if (grouped && typeof grouped === 'object') {
+                return Object.values(grouped).flat().filter(isPhoto);
             }
         }
 
-        return albums;
-    };
-
-    const allPhotos = () => state.keys.flatMap((key) => state.albums[key]);
-
-    /* ---------- cover ---------- */
-
-    const renderCover = (photos) => {
-        if (!elements.cover) return;
-
-        const probe = new Image();
-        probe.onload = () => {
-            elements.cover.innerHTML =
-                `<img class="gallery-cover__image" src="${COLLAGE_SRC}" alt="Our photo collage">`;
-            elements.cover.classList.add('gallery-cover--image');
-        };
-        probe.onerror = () => buildMosaic(photos);
-        probe.src = COLLAGE_SRC;
-    };
-
-    const buildMosaic = (photos) => {
-        if (!elements.cover) return;
-
-        const picks = photos.slice(0, 8);
-        if (!picks.length) {
-            elements.cover.innerHTML = '<div class="collage-empty">Add photos to images/manifest.json 📸</div>';
-            return;
-        }
-
-        elements.cover.classList.add('gallery-cover--mosaic');
-        elements.cover.innerHTML = `
-            <div class="collage">
-                ${picks.map((photo, index) => `
-                    <figure class="collage__tile" style="--tilt: ${(index % 2 === 0 ? -1 : 1) * (1.2 + (index % 3) * 0.6)}deg">
-                        <img src="${Utils.escapeHtml(photo.thumb || photo.src)}"
-                             alt="${Utils.escapeHtml(photo.title || 'A memory of us')}"
-                             loading="lazy">
-                    </figure>
-                `).join('')}
-            </div>
-        `;
-
-        elements.cover.querySelectorAll('.collage__tile img').forEach((img) => {
-            img.addEventListener('error', () => { img.src = FALLBACK_IMAGE; }, { once: true });
-        });
-    };
-
-    /* ---------- album buttons ---------- */
-
-    const renderCategoryButtons = () => {
-        const container = elements.categoryButtons;
-        if (!container) return;
-
-        if (!state.keys.length) {
-            container.innerHTML = '';
-            return;
-        }
-
-        const icons = ['💗', '💜', '🌟', '✨', '💖'];
-
-        container.innerHTML = state.keys.map((key, index) => `
-            <button type="button" class="category-btn" data-album="${Utils.escapeHtml(key)}"
-                    aria-label="Open ${Utils.escapeHtml(key)} album (${state.albums[key].length} photos)">
-                <span class="category-btn__icon">${icons[index % icons.length]}</span>
-                <span class="category-btn__title">${Utils.escapeHtml(key)}</span>
-                <span class="category-btn__count">${state.albums[key].length}</span>
-            </button>
-        `).join('');
-
-        container.querySelectorAll('.category-btn').forEach((button) => {
-            button.addEventListener('click', () => {
-                const key = button.dataset.album;
-                if (!state.albums[key]) return;
-                openViewer(state.albums[key], 0, key);
-            });
-        });
+        return [];
     };
 
     /* ---------- grid ---------- */
@@ -176,9 +84,7 @@ const Gallery = (() => {
     const renderGrid = () => {
         if (!elements.gallery) return;
 
-        const photos = allPhotos();
-
-        if (!photos.length) {
+        if (!state.photos.length) {
             elements.gallery.innerHTML = `
                 <div class="gallery-placeholder" role="status">
                     <div class="gallery-placeholder__icon">📸</div>
@@ -189,7 +95,7 @@ const Gallery = (() => {
             return;
         }
 
-        elements.gallery.innerHTML = photos.map((photo, index) => {
+        elements.gallery.innerHTML = state.photos.map((photo, index) => {
             const title = photo.title || `Photo ${index + 1}`;
             const caption = photo.caption || '';
             const date = photo.date ? Utils.formatDate(photo.date) : '';
@@ -223,21 +129,21 @@ const Gallery = (() => {
                 item.classList.add('gallery-item--missing');
             }, { once: true });
 
-            item.addEventListener('click', () => openViewer(allPhotos(), index, 'Our memories'));
+            item.addEventListener('click', () => open(index));
             item.addEventListener('keydown', (event) => {
                 if (event.key !== 'Enter' && event.key !== ' ') return;
                 event.preventDefault();
-                openViewer(allPhotos(), index, 'Our memories');
+                open(index);
             });
         });
     };
 
     /* ---------- photo viewer ---------- */
 
-    const openViewer = (photos, index, label) => {
-        if (!Array.isArray(photos) || !photos.length) return;
+    const open = (index) => {
+        if (!state.photos.length) return;
 
-        const safeIndex = Math.min(Math.max(index, 0), photos.length - 1);
+        const safeIndex = Math.min(Math.max(index, 0), state.photos.length - 1);
         const wasOpen = state.lightboxOpen;
 
         if (!wasOpen) {
@@ -245,8 +151,6 @@ const Gallery = (() => {
             previousBodyOverflow = document.body.style.overflow;
         }
 
-        state.photos = photos;
-        state.albumLabel = label || '';
         state.index = safeIndex;
         state.lightboxOpen = true;
 
@@ -278,11 +182,7 @@ const Gallery = (() => {
         if (photo.title) parts.push(`<strong>${Utils.escapeHtml(photo.title)}</strong>`);
         if (photo.caption) parts.push(`<span class="lightbox__caption-text">${Utils.escapeHtml(photo.caption)}</span>`);
         if (photo.date) parts.push(`<small>${Utils.formatDate(photo.date)}</small>`);
-
-        const counter = state.albumLabel
-            ? `${state.albumLabel} · ${state.index + 1} / ${state.photos.length}`
-            : `${state.index + 1} / ${state.photos.length}`;
-        parts.push(`<small class="lightbox__counter">${Utils.escapeHtml(counter)}</small>`);
+        parts.push(`<small class="lightbox__counter">${state.index + 1} / ${state.photos.length}</small>`);
 
         return parts.join('<br>');
     };
@@ -351,7 +251,7 @@ const Gallery = (() => {
         });
     };
 
-    return { init, open: openViewer, close };
+    return { init, open, close };
 })();
 
 window.Gallery = Gallery;

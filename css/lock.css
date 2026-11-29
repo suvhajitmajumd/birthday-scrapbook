@@ -572,13 +572,11 @@
     .music-player { padding: var(--space-md) var(--space-sm); }
     .music-player__controls { gap: var(--space-md); }
     .music-player__vinyl { width: 130px; height: 130px; }
-    .gallery { grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
     .notes-grid { grid-template-columns: 1fr; }
     .dev-heart-btn { bottom: 20px; left: 20px; width: 44px; height: 44px; font-size: 1.25rem; }
 }
 @media (max-width: 480px) {
     .lock-screen__content { padding: var(--space-md) var(--space-sm); }
-    .gallery { grid-template-columns: 1fr; }
     .countdown { gap: 6px; }
     .countdown__item { min-width: 48px; padding: var(--space-xs); }
     .countdown__value { font-size: 1.75rem; }
