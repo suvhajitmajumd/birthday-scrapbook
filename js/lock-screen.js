@@ -6,7 +6,7 @@ const LockScreen = (() => {
     'use strict';
 
     const DEFAULT_UNLOCK_DATE = '2026-12-05';
-    const DEV_PASSWORD = '051';
+    const DEV_PASSWORD = '0512';
     const DEV_STORAGE_KEY = 'scrapbook_dev_mode';
 
     const state = {
