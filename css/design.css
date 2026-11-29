@@ -11,13 +11,14 @@
     --color-accent-soft: rgba(214, 51, 132, 0.10);
     --color-secondary: #2E3B8C;     /* royal blue — emphasis, secondary */
     --color-secondary-soft: rgba(46, 59, 140, 0.10);
-    --color-muted: #8C7A8C;         /* dusty mauve — secondary text */
-    --color-muted-soft: rgba(140, 122, 140, 0.15);
+    --color-muted: #6B5A6B;         /* dusty mauve — secondary text */
+    --color-muted-soft: rgba(107, 90, 107, 0.15);
     --color-border: #E8D4DD;        /* soft pink border */
 
     /* ===== Typography ===== */
-    --font-display: 'Dancing Script', cursive;
-    --font-body: 'Inter', sans-serif;
+    --font-display: 'Dancing Script', cursive;   /* headings + signatures */
+    --font-serif: 'Lora', Georgia, serif;        /* anything you have to read */
+    --font-body: 'Inter', sans-serif;            /* labels + UI */
 
     /* Type scale (Elements of Typographic Style) */
     --fs-display: clamp(2.5rem, 6vw, 4.5rem);

@@ -12,12 +12,12 @@
     justify-content: flex-start;
     overflow-y: auto;
     overflow-x: hidden;
-    background: linear-gradient(135deg,
-        #1a1a2e 0%,
-        #16213e 25%,
-        #0f0f23 50%,
-        #1a1a2e 100%);
-    background-size: 400% 400%;
+    /* Deep plum night — same palette family as the pages it unlocks */
+    background:
+        radial-gradient(120% 75% at 50% -10%, rgba(46, 59, 140, 0.40) 0%, transparent 62%),
+        radial-gradient(95% 60% at 12% 105%, rgba(214, 51, 132, 0.32) 0%, transparent 66%),
+        linear-gradient(160deg, #3B1C33 0%, #2A1524 52%, #1F101C 100%);
+    background-size: 200% 200%, 180% 180%, 400% 400%;
     animation: gradientShift 15s ease infinite;
     padding-bottom: var(--space-xl);
     scrollbar-width: thin;
@@ -61,7 +61,7 @@
     animation: particleFloat 8s ease-in-out infinite;
 }
 .lock-screen__particle:nth-child(odd) { background: var(--color-accent); animation-duration: 10s; }
-.lock-screen__particle:nth-child(3n) { background: #5C6BC0; animation-duration: 12s; }
+.lock-screen__particle:nth-child(3n) { background: #7986CB; animation-duration: 12s; }
 
 @keyframes particleFloat {
     0% { opacity: 0; transform: translateY(100vh) scale(0); }
@@ -259,7 +259,7 @@
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: radial-gradient(circle at center, #1a1a2e 0%, #0d0d1a 40%, #000 100%);
+    background: radial-gradient(circle at center, #2A1524 0%, #1B0D18 40%, #120810 100%);
     box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 0 60px rgba(0,0,0,0.5);
     position: relative;
     transform-origin: center;
@@ -284,8 +284,8 @@
     width: 52px; height: 52px;
     border-radius: 50%;
     transform: translate(-50%, -50%);
-    background: radial-gradient(circle at 30% 30%, #3a3a5e 0%, #2a2a4e 50%, #1a1a3e 100%);
-    border: 2px solid rgba(214, 51, 132, 0.2);
+    background: radial-gradient(circle at 30% 30%, #6B2E52 0%, #4A1F3D 50%, #33142B 100%);
+    border: 2px solid rgba(214, 51, 132, 0.35);
     z-index: 2;
 }
 

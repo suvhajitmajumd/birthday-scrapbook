@@ -23,7 +23,7 @@
     border-radius: var(--radius-md);
     font-family: var(--font-display);
     font-size: var(--fs-sm);
-    color: var(--color-accent);
+    color: var(--color-accent-hover);
     font-weight: 600;
     letter-spacing: 0.5px;
     margin-bottom: var(--space-lg);
@@ -42,6 +42,7 @@
 }
 
 .hero__subtitle {
+    font-family: var(--font-serif);
     font-size: 1.125rem;
     color: var(--color-muted);
     max-width: 480px;
@@ -152,6 +153,14 @@
 }
 
 .gallery-item__subtitle {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    color: var(--color-muted);
+    margin-bottom: 4px;
+    font-style: italic;
+}
+
+.gallery-item__subtitle {
     font-size: 0.95rem;
     font-weight: 400;
     color: var(--color-muted);
@@ -168,11 +177,11 @@
 }
 
 .gallery-item:hover .gallery-item__title {
-    color: var(--color-accent);
+    color: var(--color-accent-hover);
 }
 
 .gallery-item:hover .gallery-item__caption {
-    color: var(--color-accent);
+    color: var(--color-accent-hover);
 }
 
 /* Responsive — fewer columns on smaller screens */
@@ -343,7 +352,7 @@
 .lightbox__caption-text {
     display: inline-block;
     max-width: 46ch;
-    font-family: var(--font-body);
+    font-family: var(--font-serif);
     font-size: 1rem;
     color: rgba(255, 255, 255, 0.85);
 }
@@ -463,7 +472,7 @@
 
 .note-card__excerpt {
     margin: var(--space-sm) 0 var(--space-md);
-    font-family: var(--font-display);
+    font-family: var(--font-serif);
     font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--color-muted);
@@ -484,7 +493,7 @@
 .note-card__author {
     font-family: var(--font-display);
     font-size: var(--fs-sm);
-    color: var(--color-accent);
+    color: var(--color-accent-hover);
     font-weight: 600;
 }
 
@@ -643,7 +652,7 @@
 .letter__body { margin-top: var(--space-lg); }
 
 .letter__text {
-    font-family: var(--font-display);
+    font-family: var(--font-serif);
     font-size: 1.125rem;
     line-height: 2;
     color: var(--color-base-inverse);
@@ -685,7 +694,7 @@
     font-family: var(--font-display);
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--color-accent);
+    color: var(--color-accent-hover);
 }
 
 .letter__nav {
