@@ -31,8 +31,21 @@ const Gallery = (() => {
         loadImages();
     };
 
+    const toggleGallery = () => {
+        const isOpen = !elements.gallerySection.hidden;
+        if (isOpen) {
+            elements.gallerySection.hidden = true;
+            elements.galleryTriggerBtn.setAttribute('aria-expanded', 'false');
+        } else {
+            elements.gallerySection.hidden = false;
+            elements.galleryTriggerBtn.setAttribute('aria-expanded', 'true');
+        }
+    };
+
     const cacheElements = () => {
         elements = {
+            galleryTriggerBtn: document.getElementById('galleryTriggerBtn'),
+            gallerySection: document.getElementById('gallerySection'),
             gallery: document.getElementById('gallery'),
             lightbox: document.getElementById('lightbox'),
             lightboxImage: document.getElementById('lightboxImage'),
@@ -190,6 +203,7 @@ const Gallery = (() => {
     };
 
     const bindEvents = () => {
+        elements.galleryTriggerBtn?.addEventListener('click', toggleGallery);
         elements.lightboxClose?.addEventListener('click', close);
         elements.lightboxPrev?.addEventListener('click', () => navigate(-1));
         elements.lightboxNext?.addEventListener('click', () => navigate(1));
