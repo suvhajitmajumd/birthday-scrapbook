@@ -7,7 +7,7 @@ A beautiful, aesthetic birthday website that unlocks on **December 5th, 2026** w
 - **🔒 Lock Screen** - Countdown timer until Dec 5, 2026 with floating hearts & particles
 - **🎵 Vinyl Music Player** - Animated vinyl record with playlist (add your own songs!)
 - **📸 Photo Gallery** - Masonry grid with lightbox preview (up to 8+ photos)
-- **💌 Birthday Notes** - 4 customizable note types (Letter, Memory, Promise, Wish)
+- **💌 Birthday Notes** - Write each note in a plain `.txt` file — the page loads them, no code needed
 - **📚 Ebook Gift** - Link to your Google Drive ebook
 - **🎨 Aesthetic Design** - Magenta, Baby Pink & Royal Blue color palette
 - **📱 Fully Responsive** - Works beautifully on mobile & desktop
@@ -25,14 +25,14 @@ birthday-scrapbook/
 │   └── lock.css            # Lock screen, dev access, animations
 ├── js/
 │   ├── utils.js            # Utility functions
-│   ├── epub-viewer.js      # Built-in EPUB reader (epub.js)
 │   ├── music-player.js     # Music player logic
 │   ├── gallery.js          # Gallery & lightbox logic
+│   ├── notes.js            # Note cards + letter reader
 │   ├── lock-screen.js      # Countdown & unlock logic
 │   └── main.js             # Main config & initialization
-├── ebooks/
-│   ├── README.md           # How to add your .epub gift
-│   └── (add your .epub file here)
+├── notes/
+│   ├── note1.txt … note4.txt   # ← write your notes here (see HOW-TO-WRITE.txt)
+│   └── HOW-TO-WRITE.txt        # The txt note format
 ├── images/
 │   ├── manifest.json       # Photo gallery configuration
 │   └── (add your photos here)
@@ -98,28 +98,43 @@ Then open `http://localhost:8000`
 ```
 4. Refresh the page
 
-### 💌 Edit Birthday Notes
-Edit the `CONFIG.notes` array in `js/main.js`:
-```javascript
-notes: [
-  {
-    type: 'letter',      // 'letter' | 'memory' | 'promise' | 'wish'
-    title: 'A Letter for You',
-    date: '2026-12-05',
-    text: `Your heartfelt message here...
-    
-    Multiple lines work perfectly!`,
-    image: 'images/note-photo.jpg'  // optional
-  },
-  // Add more notes...
-]
+### 💌 Write Birthday Notes
+
+Each note is a plain text file — **`notes/note1.txt` … `notes/note4.txt`**.
+Open one, replace the words with your own, save, refresh the page. No code needed.
+
+```
+Type: letter
+Title: A letter for you
+Date: 2026-12-05
+
+My dearest love,
+
+Happy Birthday! 🎂
+
+Write as many paragraphs as you like —
+a blank line makes a new one.
 ```
 
-**Note Types & Styles:**
-- **letter** 💌 - Handwritten style, perfect for long messages
-- **memory** 📸 - Blue accent, for shared memories
-- **promise** 🤝 - Magenta accent, for commitments
-- **wish** ⭐ - Gold accent, for birthday wishes
+**Header options** (all optional):
+
+| Header | What it does |
+|--------|--------------|
+| `Type: letter` | `letter` 💌 \| `memory` 📸 \| `promise` 🤝 \| `wish` ⭐ — icon + card colour |
+| `Title: A letter for you` | The note's name |
+| `Date: 2026-12-05` | Shown as "December 5, 2026" |
+| `Image: images/photo.jpg` | Adds a photo inside the letter |
+| `Caption: us, last December` | Caption under that photo |
+| `Author: Your Golu` | Signs the letter (defaults to `CONFIG.yourName`) |
+
+Everything below the blank line is the note. Line breaks are kept exactly as you
+type them, so a blank line = new paragraph and a normal break = new line.
+Emoji are welcome; HTML tags would show up as literal text, so don't use them.
+
+The `notes/HOW-TO-WRITE.txt` file contains the same guide, next to the notes.
+
+> If a txt file is missing or unreadable, that note is skipped — nothing else breaks.
+> The old `CONFIG.notes` array in `js/main.js` is kept only as a fallback.
 
 ### 📖 Add Your Ebook Gift
 

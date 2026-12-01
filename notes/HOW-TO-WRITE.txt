@@ -1,0 +1,45 @@
+HOW TO WRITE A NOTE
+===================
+
+Each note is a plain text file — note1.txt, note2.txt, note3.txt, note4.txt.
+Open one, replace the words with your own, save, and refresh the page.
+That's it. The order on the page is 1 → 2 → 3 → 4.
+
+THE HEADER (optional lines at the very top)
+------------------------------------------
+Write any of these at the top of the file, one per line:
+
+    Type: letter        letter | memory | promise | wish  (changes the icon + colour)
+    Title: A letter for you
+    Date: 2026-12-05
+    Image: images/photo.jpg
+    Caption: us, last December
+    Author: Your Golu
+
+Leave a header out and it just isn't shown.
+Date is what shows as "December 5, 2026".
+
+THE BODY
+--------
+Leave one blank line after the header, then write whatever you want.
+
+Line breaks are kept exactly as you type them, so:
+
+    one blank line   →   a new paragraph
+    a normal break   →   a new line
+
+You can use emoji, hearts, bullet points — anything. No HTML needed
+(and HTML tags would show up as literal text, so don't use them).
+
+EXAMPLE
+-------
+Type: memory
+Title: Our favorite memory
+Date: 2024-02-14
+
+Remember our first date? 💕
+
+I was so nervous, but you made everything
+feel so natural...
+
+If a txt file is missing or broken, the note is skipped — nothing else breaks.

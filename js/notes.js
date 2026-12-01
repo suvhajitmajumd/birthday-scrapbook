@@ -1,7 +1,8 @@
 /* ========================================
    NOTES.JS — Note cards + full-screen letter reader
-   Cards live in the grid; clicking one opens that note as a letter.
-   Add / edit / reorder notes in CONFIG.notes (js/main.js).
+   Notes are loaded from notes/note1.txt … note4.txt.
+   Write your notes there — see notes/HOW-TO-WRITE.txt.
+   CONFIG.notes (js/main.js) is only a fallback if a file can't be read.
    ======================================== */
 
 const Notes = (() => {
@@ -9,6 +10,8 @@ const Notes = (() => {
 
     const TYPE_ICONS = { letter: '✉️', memory: '📸', promise: '🤝', wish: '⭐' };
     const EXCERPT_LENGTH = 110;
+    const NOTE_FILES = ['notes/note1.txt', 'notes/note2.txt', 'notes/note3.txt', 'notes/note4.txt'];
+    const HEADER_KEYS = ['type', 'title', 'date', 'image', 'imagecaption', 'caption', 'author'];
 
     const state = {
         notes: [],
@@ -20,6 +23,7 @@ const Notes = (() => {
     let lastFocused = null;
     let previousBodyOverflow = '';
     let initialized = false;
+    let fallbackNotes = [];
 
     /* ---------- init ---------- */
 
@@ -27,13 +31,82 @@ const Notes = (() => {
         if (initialized) return;
         initialized = true;
 
-        state.notes = Array.isArray(notes)
-            ? notes.filter((note) => note && (note.title || note.text))
-            : [];
-
+        fallbackNotes = Array.isArray(notes) ? notes : [];
         cacheElements();
-        renderCards();
         bindEvents();
+        loadNotes();
+    };
+
+    /* ---------- loading ---------- */
+
+    const loadNotes = async () => {
+        const loaded = await Promise.all(
+            NOTE_FILES.map((file, index) => readNote(file, fallbackNotes[index]))
+        );
+
+        state.notes = loaded.filter((note) => note && (note.title || note.text));
+        renderCards();
+    };
+
+    const readNote = async (file, fallback) => {
+        try {
+            const response = await fetch(file, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`${response.status} ${file}`);
+            return parseNote(await response.text(), file, fallback);
+        } catch (error) {
+            if (fallback && (fallback.title || fallback.text)) {
+                console.info(`💌 Using the built-in note instead of ${file}.`);
+                return fallback;
+            }
+            console.warn(`💌 Could not read ${file}.`, error.message);
+            return null;
+        }
+    };
+
+    /* Parses: header lines (Key: value) → blank line → the note body */
+    const parseNote = (raw, file, fallback) => {
+        const text = String(raw || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        const lines = text.split('\n');
+
+        const note = {
+            type: fallback?.type || 'letter',
+            title: fallback?.title || '',
+            date: fallback?.date || '',
+            image: fallback?.image || '',
+            imageCaption: fallback?.imageCaption || '',
+            author: fallback?.author || ''
+        };
+
+        let cursor = 0;
+        for (; cursor < lines.length; cursor += 1) {
+            const line = lines[cursor];
+
+            if (!line.trim()) {                      // blank line ends the header
+                cursor += 1;
+                break;
+            }
+
+            const header = line.match(/^([A-Za-z]+)\s*:\s*(.*)$/);
+            if (!header) break;
+
+            const key = header[1].toLowerCase();
+            const value = header[2].trim();
+            if (!HEADER_KEYS.includes(key)) break;
+
+            if (key === 'caption') note.imageCaption = value;
+            else if (value) note[key] = value;
+        }
+
+        note.text = lines.slice(cursor).join('\n').trim();
+        if (!note.text) note.text = String(fallback?.text || '');
+        if (!note.title) note.title = titleFromFile(file);
+
+        return note;
+    };
+
+    const titleFromFile = (file) => {
+        const name = String(file).split('/').pop().replace(/\.txt$/i, '');
+        return `Note ${name.replace(/\D/g, '') || '1'}`;
     };
 
     const cacheElements = () => {
