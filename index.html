@@ -168,10 +168,15 @@
                     <h2 class="section-title">From my heart</h2>
                     <p class="section-subtitle">Words can barely hold how much you mean to me 💌</p>
                 </header>
-                <div class="notes-grid" id="notesGrid">
+                <div class="notes-deck" id="notesDeck" role="list" aria-label="Your notes">
                     <!-- populated by JS -->
                 </div>
-                <p class="notes-hint">Tap a note to read the whole thing 💌</p>
+                <nav class="notes-deck__controls" aria-label="Move through the notes">
+                    <button type="button" class="notes-deck__btn" id="noteDeckPrev" aria-label="Previous note">‹</button>
+                    <span class="notes-deck__counter" id="noteDeckCounter">1 / 4</span>
+                    <button type="button" class="notes-deck__btn" id="noteDeckNext" aria-label="Next note">›</button>
+                </nav>
+                <p class="notes-hint">Tap the front card to read it — swipe or use the arrows 💗</p>
             </div>
         </section>
 

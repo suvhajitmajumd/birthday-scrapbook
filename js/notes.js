@@ -1,5 +1,5 @@
 /* ========================================
-   NOTES.JS — Note cards + full-screen letter reader
+   NOTES.JS — Stacked note deck + letter reader
    Notes are loaded from notes/note1.txt … note4.txt.
    Write your notes there — see notes/HOW-TO-WRITE.txt.
    CONFIG.notes (js/main.js) is only a fallback if a file can't be read.
@@ -9,17 +9,20 @@ const Notes = (() => {
     'use strict';
 
     const TYPE_ICONS = { letter: '✉️', memory: '📸', promise: '🤝', wish: '⭐' };
-    const EXCERPT_LENGTH = 110;
+    const EXCERPT_LENGTH = 96;
     const NOTE_FILES = ['notes/note1.txt', 'notes/note2.txt', 'notes/note3.txt', 'notes/note4.txt'];
     const HEADER_KEYS = ['type', 'title', 'date', 'image', 'imagecaption', 'caption', 'author'];
+    const VISIBLE_LAYERS = 3;      // cards stacked behind the front one
 
     const state = {
         notes: [],
-        index: 0,
-        open: false
+        index: 0,      // front card of the deck
+        readIndex: 0,  // note currently open in the reader
+        open: false    // reader open
     };
 
     let elements = {};
+    let cards = [];
     let lastFocused = null;
     let previousBodyOverflow = '';
     let initialized = false;
@@ -45,7 +48,9 @@ const Notes = (() => {
         );
 
         state.notes = loaded.filter((note) => note && (note.title || note.text));
-        renderCards();
+        state.index = 0;
+        state.readIndex = 0;
+        renderDeck();
     };
 
     const readNote = async (file, fallback) => {
@@ -109,9 +114,14 @@ const Notes = (() => {
         return `Note ${name.replace(/\D/g, '') || '1'}`;
     };
 
+    /* ---------- helpers ---------- */
+
     const cacheElements = () => {
         elements = {
-            grid: document.getElementById('notesGrid'),
+            deck: document.getElementById('notesDeck'),
+            counter: document.getElementById('noteDeckCounter'),
+            prev: document.getElementById('noteDeckPrev'),
+            next: document.getElementById('noteDeckNext'),
             viewer: document.getElementById('noteViewer'),
             icon: document.getElementById('letterIcon'),
             type: document.getElementById('letterType'),
@@ -120,13 +130,11 @@ const Notes = (() => {
             body: document.getElementById('letterBody'),
             author: document.getElementById('letterAuthor'),
             close: document.getElementById('letterClose'),
-            prev: document.getElementById('letterPrev'),
-            next: document.getElementById('letterNext'),
-            counter: document.getElementById('letterCounter')
+            prevNote: document.getElementById('letterPrev'),
+            nextNote: document.getElementById('letterNext'),
+            noteCounter: document.getElementById('letterCounter')
         };
     };
-
-    /* ---------- helpers ---------- */
 
     const capitalize = (value) => value.charAt(0).toUpperCase() + value.slice(1);
 
@@ -140,59 +148,123 @@ const Notes = (() => {
             : flat;
     };
 
-    const initials = (name) => {
-        const clean = String(name || '').trim();
-        return clean ? clean : 'Me';
+    const signName = (note) => {
+        const author = note.author || (typeof CONFIG !== 'undefined' && CONFIG.yourName) || 'Me';
+        return `— ${author}`;
     };
 
-    /* ---------- cards ---------- */
+    /* ---------- the deck ---------- */
 
-    const renderCards = () => {
-        if (!elements.grid) return;
+    const renderDeck = () => {
+        if (!elements.deck) return;
 
         if (!state.notes.length) {
-            elements.grid.innerHTML = `
+            elements.deck.innerHTML = `
                 <div class="notes-empty" role="status">
                     <div class="notes-empty__icon">💌</div>
                     <h3>No notes yet</h3>
-                    <p>Edit <strong>js/main.js</strong> → <code>CONFIG.notes</code> to add your wishes.</p>
+                    <p>Write them in the <code>notes/</code> folder — see <code>HOW-TO-WRITE.txt</code>.</p>
                 </div>
             `;
+            cards = [];
+            updateControls();
             return;
         }
 
-        elements.grid.innerHTML = state.notes.map((note, index) => {
-            const type = typeLabel(note.type);
-            const title = String(note.title || 'A note for you');
+        elements.deck.innerHTML = state.notes.map((note, index) => `
+            <article class="note-card note-card--${Utils.escapeHtml(String(note.type || 'letter'))}"
+                     data-note-index="${index}" role="button" tabindex="-1"
+                     aria-label="Open note: ${Utils.escapeHtml(String(note.title || 'A note for you'))}">
+                <div class="note-card__type">
+                    <span class="note-card__type-icon">${typeIcon(note.type)}</span>
+                    <span>${Utils.escapeHtml(typeLabel(note.type))}</span>
+                </div>
+                <h3 class="note-card__title">${Utils.escapeHtml(String(note.title || 'A note for you'))}</h3>
+                ${note.date ? `<time class="note-card__date" datetime="${Utils.escapeHtml(String(note.date))}">${Utils.formatDate(note.date)}</time>` : ''}
+                <p class="note-card__excerpt">${Utils.escapeHtml(excerpt(note.text))}</p>
+                <div class="note-card__footer">
+                    <span class="note-card__author">${Utils.escapeHtml(signName(note))}</span>
+                    <span class="note-card__cta">Read it <span aria-hidden="true">→</span></span>
+                </div>
+            </article>
+        `).join('');
 
-            return `
-                <article class="note-card note-card--${Utils.escapeHtml(String(note.type || 'letter'))}"
-                         data-note-index="${index}" role="button" tabindex="0"
-                         aria-label="Open note: ${Utils.escapeHtml(title)}">
-                    <div class="note-card__type">
-                        <span class="note-card__type-icon">${typeIcon(note.type)}</span>
-                        <span>${Utils.escapeHtml(type)}</span>
-                    </div>
-                    <h3 class="note-card__title">${Utils.escapeHtml(title)}</h3>
-                    ${note.date ? `<time class="note-card__date" datetime="${Utils.escapeHtml(String(note.date))}">${Utils.formatDate(note.date)}</time>` : ''}
-                    <p class="note-card__excerpt">${Utils.escapeHtml(excerpt(note.text))}</p>
-                    <div class="note-card__footer">
-                        <span class="note-card__author">— ${Utils.escapeHtml(initials(note.author || (typeof CONFIG !== 'undefined' && CONFIG.yourName)))}</span>
-                        <span class="note-card__cta">Read the whole thing <span aria-hidden="true">→</span></span>
-                    </div>
-                </article>
-            `;
-        }).join('');
-
-        elements.grid.querySelectorAll('.note-card').forEach((card) => {
-            const index = Number.parseInt(card.dataset.noteIndex, 10);
-            card.addEventListener('click', () => open(index));
+        cards = Array.from(elements.deck.querySelectorAll('.note-card'));
+        cards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                if (index !== state.index) return;    // only the front card is live
+                open(index);
+            });
             card.addEventListener('keydown', (event) => {
+                if (index !== state.index) return;
                 if (event.key !== 'Enter' && event.key !== ' ') return;
                 event.preventDefault();
                 open(index);
             });
         });
+
+        layoutDeck(false);
+    };
+
+    /* Places every card: front, the ones stacked behind it, and the ones already swiped away */
+    const layoutDeck = (animate = true) => {
+        if (!cards.length) return;
+
+        cards.forEach((card, index) => {
+            const depth = index - state.index;
+
+            card.classList.toggle('is-top', depth === 0);
+            card.classList.toggle('is-sent', depth < 0);
+            card.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+            card.tabIndex = depth === 0 ? 0 : -1;
+
+            if (depth < 0) {
+                card.style.zIndex = '10';
+                card.style.opacity = '0';
+                card.style.transform = 'translateX(135%) rotate(18deg) scale(0.9)';
+                card.style.pointerEvents = 'none';
+                return;
+            }
+
+            const layer = Math.min(depth, VISIBLE_LAYERS);
+            const tilt = layer % 2 === 1 ? 2.2 : -2.2;
+
+            card.style.zIndex = String(100 - layer);
+            card.style.opacity = layer >= VISIBLE_LAYERS ? '0' : String(1 - layer * 0.14);
+            card.style.transform = layer === 0
+                ? 'translateY(0) translateX(0) scale(1) rotate(0deg)'
+                : `translateY(${layer * 22}px) translateX(${layer * (layer % 2 ? 6 : -6)}px) scale(${1 - layer * 0.05}) rotate(${tilt}deg)`;
+            card.style.pointerEvents = layer === 0 ? 'auto' : 'none';
+
+            if (!animate) card.classList.add('no-anim');
+        });
+
+        if (!animate) {
+            // let one frame paint, then allow transitions again
+            requestAnimationFrame(() => {
+                cards.forEach((card) => card.classList.remove('no-anim'));
+            });
+        }
+
+        updateControls();
+    };
+
+    const moveDeck = (direction) => {
+        const target = state.index + direction;
+        if (target < 0 || target >= state.notes.length) return;
+
+        state.index = target;
+        layoutDeck(true);
+    };
+
+    const updateControls = () => {
+        if (elements.counter) {
+            elements.counter.textContent = state.notes.length
+                ? `${state.index + 1} / ${state.notes.length}`
+                : '0 / 0';
+        }
+        if (elements.prev) elements.prev.disabled = state.index <= 0;
+        if (elements.next) elements.next.disabled = state.index >= state.notes.length - 1;
     };
 
     /* ---------- letter reader ---------- */
@@ -208,7 +280,7 @@ const Notes = (() => {
             previousBodyOverflow = document.body.style.overflow;
         }
 
-        state.index = safeIndex;
+        state.readIndex = safeIndex;
         state.open = true;
         renderLetter();
 
@@ -221,14 +293,13 @@ const Notes = (() => {
     };
 
     const renderLetter = () => {
-        const note = state.notes[state.index];
+        const note = state.notes[state.readIndex];
         if (!note) return;
 
-        const type = typeLabel(note.type);
         const title = String(note.title || 'A note for you');
 
         elements.icon.textContent = typeIcon(note.type);
-        elements.type.textContent = type;
+        elements.type.textContent = typeLabel(note.type);
         elements.title.textContent = title;
 
         if (note.date) {
@@ -251,20 +322,20 @@ const Notes = (() => {
             ${image}
         `;
 
-        elements.author.textContent = `— ${initials(note.author || (typeof CONFIG !== 'undefined' && CONFIG.yourName))}`;
+        elements.author.textContent = signName(note);
 
-        elements.prev.disabled = state.index === 0;
-        elements.next.disabled = state.index === state.notes.length - 1;
-        elements.counter.textContent = `${state.index + 1} / ${state.notes.length}`;
+        elements.prevNote.disabled = state.readIndex === 0;
+        elements.nextNote.disabled = state.readIndex === state.notes.length - 1;
+        elements.noteCounter.textContent = `${state.readIndex + 1} / ${state.notes.length}`;
     };
 
-    const navigate = (direction) => {
+    const navigateReader = (direction) => {
         if (!state.open) return;
 
-        const target = state.index + direction;
+        const target = state.readIndex + direction;
         if (target < 0 || target >= state.notes.length) return;
 
-        state.index = target;
+        state.readIndex = target;
         renderLetter();
         elements.viewer.scrollTop = 0;
     };
@@ -282,6 +353,10 @@ const Notes = (() => {
             elements.body.innerHTML = '';
         }, 300);
 
+        // the deck front card becomes whatever they finished reading
+        state.index = state.readIndex;
+        layoutDeck(true);
+
         if (lastFocused instanceof HTMLElement) lastFocused.focus();
         lastFocused = null;
     };
@@ -290,30 +365,45 @@ const Notes = (() => {
 
     const bindEvents = () => {
         elements.close?.addEventListener('click', close);
-        elements.prev?.addEventListener('click', () => navigate(-1));
-        elements.next?.addEventListener('click', () => navigate(1));
+        elements.prevNote?.addEventListener('click', () => navigateReader(-1));
+        elements.nextNote?.addEventListener('click', () => navigateReader(1));
+
+        elements.prev?.addEventListener('click', () => moveDeck(-1));
+        elements.next?.addEventListener('click', () => moveDeck(1));
 
         elements.viewer?.addEventListener('click', (event) => {
             if (event.target.classList.contains('note-viewer__backdrop')) close();
         });
 
         document.addEventListener('keydown', (event) => {
-            if (!state.open) return;
+            if (state.open) {
+                if (event.key === 'Escape') close();
+                else if (event.key === 'ArrowLeft') navigateReader(-1);
+                else if (event.key === 'ArrowRight') navigateReader(1);
+                return;
+            }
 
-            if (event.key === 'Escape') close();
-            else if (event.key === 'ArrowLeft') navigate(-1);
-            else if (event.key === 'ArrowRight') navigate(1);
+            // deck navigation when the reader is closed
+            if (event.key === 'ArrowLeft') moveDeck(-1);
+            else if (event.key === 'ArrowRight') moveDeck(1);
         });
 
+        // swipe the deck on touch devices
         let touchStartX = 0;
-        elements.viewer?.addEventListener('touchstart', (event) => {
+        let touchStartY = 0;
+
+        elements.deck?.addEventListener('touchstart', (event) => {
             touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
         }, { passive: true });
 
-        elements.viewer?.addEventListener('touchend', (event) => {
-            if (!state.open) return;
-            const diff = touchStartX - event.changedTouches[0].clientX;
-            if (Math.abs(diff) > 60) navigate(diff > 0 ? 1 : -1);
+        elements.deck?.addEventListener('touchend', (event) => {
+            if (state.open) return;
+            const touch = event.changedTouches[0];
+            const dx = touchStartX - touch.clientX;
+            const dy = touchStartY - touch.clientY;
+            if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;   // ignore vertical scrolls
+            moveDeck(dx > 0 ? 1 : -1);
         });
     };
 

@@ -376,18 +376,73 @@
     .lightbox__close { top: var(--space-sm); right: var(--space-sm); }
 }
 
-/* ===== Notes ===== */
+/* ===== Notes — a deck you flick through ===== */
 .notes-section { padding: var(--space-section) 0; }
 
-.notes-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: var(--space-lg);
-    align-items: stretch;
+.notes-deck {
+    position: relative;
+    width: min(430px, 100%);
+    margin: 0 auto;
+    min-height: 340px;
+}
+
+/* deck controls */
+.notes-deck__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.notes-deck__btn {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--color-base-inverse);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-soft);
+    transition: all var(--transition-base);
+}
+
+.notes-deck__btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+    color: #ffffff;
+    border-color: transparent;
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(214, 51, 132, 0.3);
+}
+
+.notes-deck__btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.notes-deck__btn:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.notes-deck__counter {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--color-muted);
+    min-width: 56px;
+    text-align: center;
 }
 
 .notes-hint {
-    margin-top: var(--space-xl);
+    margin-top: var(--space-md);
     text-align: center;
     color: var(--color-muted);
     font-style: italic;
@@ -395,18 +450,39 @@
 }
 
 .note-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
     background: #ffffff;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-lg);
-    box-shadow: var(--shadow-soft);
-    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+    box-shadow: 0 14px 32px rgba(45, 27, 46, 0.12);
+    transition: transform 0.5s var(--transition-bounce), opacity 0.35s ease, box-shadow var(--transition-base);
     display: flex;
     flex-direction: column;
-    min-height: 260px;
+    min-height: 300px;
     cursor: pointer;
-    position: relative;
     overflow: hidden;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+.note-card.is-top {
+    box-shadow: 0 22px 46px rgba(45, 27, 46, 0.18);
+}
+
+.note-card.is-top:hover {
+    box-shadow: 0 26px 52px rgba(45, 27, 46, 0.22);
+}
+
+.note-card.is-sent {
+    pointer-events: none;
+}
+
+.note-card.no-anim {
+    transition: none !important;
 }
 
 .note-card::after {
