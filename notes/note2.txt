@@ -1,6 +1,8 @@
 Type: memory
 Title: Our favorite memory
 Date: 2024-02-14
+Image: images/1787576105303.png
+Caption: the night it all began 💕
 
 Remember our first date? 💕
 
