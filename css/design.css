@@ -85,9 +85,28 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
+/* ===== Scroll reveals (warm + subtle) =====
+   Elements with data-reveal fade gently upward once as they enter the screen.
+   The hidden state is gated behind .js — an inline script in <head> adds that
+   class, so if JS never runs the page renders exactly as it always did.
+   Content is never trapped: once revealed it stays revealed (one-way).      */
+.js [data-reveal] {
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity 600ms ease, translate 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+
+    /* reveal should be instant, not a 0.01ms fade */
+    .js [data-reveal] { opacity: 1 !important; translate: 0 0 !important; transition: none !important; }
 }
 
 body {

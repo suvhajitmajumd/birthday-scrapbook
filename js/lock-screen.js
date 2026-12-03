@@ -221,19 +221,8 @@ const LockScreen = (() => {
             });
         }
 
-        ['.hero', '.birthday-note', '.gallery-section', '.notes-section', '.gift-section', '.footer'].forEach((selector, index) => {
-            const element = document.querySelector(selector);
-            if (!element) return;
-
-            element.style.opacity = '0';
-            element.style.transform = 'translateY(30px)';
-            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-
-            window.setTimeout(() => {
-                element.style.opacity = '1';
-                element.style.transform = 'translateY(0)';
-            }, 200 + index * 150);
-        });
+        // the sections themselves fade in as they scroll into view — js/reveal.js
+        if (window.Reveal) window.Reveal.refresh();
     };
 
     /* ---------- events ---------- */

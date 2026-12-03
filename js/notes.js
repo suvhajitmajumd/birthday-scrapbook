@@ -204,6 +204,9 @@ const Notes = (() => {
         });
 
         layoutDeck(false);
+
+        // the deck arrives after the notes are fetched — let the reveal observer see it
+        if (window.Reveal) window.Reveal.refresh();
     };
 
     /* Places every card: front, the ones stacked behind it, and the ones already swiped away */

@@ -99,9 +99,11 @@ const Gallery = (() => {
             const title = photo.title || `Photo ${index + 1}`;
             const caption = photo.caption || '';
             const date = photo.date ? Utils.formatDate(photo.date) : '';
+            const stagger = index * 55;   // polaroids settle one after another
 
             return `
                 <article class="gallery-item" data-index="${index}" role="listitem" tabindex="0"
+                         data-reveal data-reveal-delay="${stagger}"
                          aria-label="${Utils.escapeHtml(title)} — open photo">
                     <img class="gallery-item__image"
                          src="${Utils.escapeHtml(photo.thumb || photo.src)}"
@@ -136,6 +138,9 @@ const Gallery = (() => {
                 open(index);
             });
         });
+
+        // the grid arrives after the manifest fetch — let the reveal observer see it
+        if (window.Reveal) window.Reveal.refresh();
     };
 
     /* ---------- photo viewer ---------- */

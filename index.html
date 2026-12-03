@@ -15,6 +15,11 @@
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/lock.css">
+    <script>
+        /* Marks that JS is running, so the scroll-reveal styles can safely
+           hide elements until they scroll in. No JS = page renders as-is. */
+        document.documentElement.classList.add('js');
+    </script>
 </head>
 <body>
 
@@ -138,7 +143,7 @@
          ======================================== -->
     <main id="mainContent" class="main-content" hidden>
         <header class="hero">
-            <div class="hero__inner">
+            <div class="hero__inner" data-reveal>
                 <div class="hero__badge">🎂 শুভ জন্মদিন 🎂</div>
                 <h1 class="hero__title">
                     মিঠাই,<br>
@@ -151,7 +156,7 @@
         <!-- Birthday note — a breather between the greeting and the photos -->
         <section class="birthday-note" aria-label="Birthday message">
             <div class="container">
-                <article class="birthday-note__card">
+                <article class="birthday-note__card" data-reveal>
                     <div class="birthday-note__icon" aria-hidden="true">🎂</div>
                     <h2 class="birthday-note__title">শুভ জন্মদিন, মিঠাই</h2>
                     <p class="birthday-note__text">আজ সারা দিনটা তোমার। কোথাও যেতে হবে না, কিছুই করতে হবে না — শুধু হাসো, আর একটু বেশি হাসো। বাকিটা আমি দেখে নেব।
@@ -168,8 +173,8 @@
         <section class="gallery-section" id="gallerySection" aria-label="Photo gallery">
             <div class="container">
                 <header class="gallery-header">
-                    <h2 class="gallery-title">Moments</h2>
-                    <p class="gallery-subtitle">Moments I’ll treasure forever 📸</p>
+                    <h2 class="gallery-title" data-reveal>Moments</h2>
+                    <p class="gallery-subtitle" data-reveal data-reveal-delay="100">Moments I’ll treasure forever 📸</p>
                 </header>
                 <div class="gallery" id="gallery" role="list">
                     <!-- populated by JS -->
@@ -181,10 +186,10 @@
         <section class="notes-section" id="notesSection" aria-label="Birthday wishes">
             <div class="container">
                 <header class="section-header">
-                    <h2 class="section-title">From my heart</h2>
-                    <p class="section-subtitle">Words can barely hold how much you mean to me 💌</p>
+                    <h2 class="section-title" data-reveal>From my heart</h2>
+                    <p class="section-subtitle" data-reveal data-reveal-delay="100">Words can barely hold how much you mean to me 💌</p>
                 </header>
-                <div class="notes-deck" id="notesDeck" role="list" aria-label="Your notes">
+                <div class="notes-deck" id="notesDeck" role="list" aria-label="Your notes" data-reveal>
                     <!-- populated by JS -->
                 </div>
                 <nav class="notes-deck__controls" aria-label="Move through the notes">
@@ -198,7 +203,7 @@
 
         <section class="gift-section" id="giftSection" aria-label="Special gift">
             <div class="container">
-                <div class="gift-card">
+                <div class="gift-card" data-reveal>
                     <div class="gift-card__icon">📚</div>
                     <h3 class="gift-card__title">Your ultimate gift</h3>
                     <p class="gift-card__description">A book that reminds me of us — click to open</p>
@@ -211,7 +216,7 @@
             </div>
         </section>
 
-        <footer class="footer">
+        <footer class="footer" data-reveal>
             <div class="container">
                 <p class="footer__love">With all my love, always 💖</p>
                 <p class="footer__signature">— Your partner &amp; best friend</p>
@@ -264,6 +269,7 @@
     <script src="js/music-player.js"></script>
     <script src="js/gallery.js"></script>
     <script src="js/notes.js"></script>
+    <script src="js/reveal.js"></script>
     <script src="js/lock-screen.js"></script>
     <script src="js/main.js"></script>
 </body>
