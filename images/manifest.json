@@ -1,60 +1,52 @@
 {
   "images": [
     {
-      "src": "images/1787576105303.png",
-      "thumb": "images/1787576105303.png",
-      "title": "Our first date",
-      "date": "2024-02-14",
-      "caption": "Where it all began 💕"
+      "src": "images/us.png",
+      "thumb": "images/us.png",
+      "title": "Us",
+      "caption": "দুজন একসাথে, বাকিটা অগোছালো 💞🐬"
     },
     {
-      "src": "images/IMG-20260821-WA0007.jpg",
-      "thumb": "images/IMG-20260821-WA0007.jpg",
-      "title": "Coffee date",
-      "date": "2025-10-22",
-      "caption": "Our favorite cafe ☕"
+      "src": "images/pretty smile.jpg",
+      "thumb": "images/pretty smile.jpg",
+      "title": "That smile",
+      "caption": "এই হাসিটাই সব 🫠💖"
     },
     {
-      "src": "images/IMG-20260529-WA0041.jpg",
-      "thumb": "images/IMG-20260529-WA0041.jpg",
-      "title": "Anniversary trip",
-      "date": "2025-02-14",
-      "caption": "One year together! 🎉"
+      "src": "images/my melting point.jpg",
+      "thumb": "images/my melting point.jpg",
+      "title": "My melting point",
+      "caption": "এই বসু একটা কিউট ❤️‍🔥"
     },
     {
-      "src": "images/IMG_20261021_073216_640.jpg",
-      "thumb": "images/IMG_20261021_073216_640.jpg",
-      "title": "Just us",
-      "date": "2026-01-15",
-      "caption": "No occasion needed 💖"
+      "src": "images/that look.jpg",
+      "thumb": "images/that look.jpg",
+      "title": "That look",
+      "caption": "ওই নজরটা... 🐬😭"
     },
     {
-      "src": "images/IMG-20261108-WA0006.jpg",
-      "thumb": "images/IMG-20261108-WA0006.jpg",
-      "title": "Sunset walk",
-      "date": "2025-11-03",
-      "caption": "Chasing sunsets together 🌅"
+      "src": "images/pretty.jpg",
+      "thumb": "images/pretty.jpg",
+      "title": "Pretty",
+      "caption": "শপিং মলেও ফুল ফুল 🌸✨"
     },
     {
-      "src": "images/IMG_20261108_232243_348.jpg",
-      "thumb": "images/IMG_20261108_232243_348.jpg",
-      "title": "Random Tuesday",
-      "date": "2025-07-15",
-      "caption": "Just because moments are the best ✨"
+      "src": "images/bou.jpg",
+      "thumb": "images/bou.jpg",
+      "title": "Bou",
+      "caption": "বউ মানে আমার ঋতু 💍🫶"
     },
     {
-      "src": "images/IMG_20261010_024509_071.jpg",
-      "thumb": "images/IMG_20261010_024509_071.jpg",
-      "title": "Cozy night in",
-      "date": "2025-11-28",
-      "caption": "Movie night and popcorn 🍿"
+      "src": "images/aesthetic mithai.jpg",
+      "thumb": "images/aesthetic mithai.jpg",
+      "title": "Aesthetic mithai",
+      "caption": "মিষ্টির চাইতে তুমি বেশি মিষ্টি 🍬🐳"
     },
     {
-      "src": "images/IMG_20261108_232243_689.jpg",
-      "thumb": "images/IMG_20261108_232243_689.jpg",
-      "title": "Your birthday last year",
-      "date": "2025-12-05",
-      "caption": "Can't believe it's been a year! 🎂"
+      "src": "images/my most fav pic.jpg",
+      "thumb": "images/my most fav pic.jpg",
+      "title": "My favourite",
+      "caption": "এই মুহূর্ত 🔥🫂"
     }
   ]
 }

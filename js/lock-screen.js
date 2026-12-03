@@ -221,7 +221,7 @@ const LockScreen = (() => {
             });
         }
 
-        ['.hero', '.gallery-section', '.notes-section', '.gift-section', '.footer'].forEach((selector, index) => {
+        ['.hero', '.birthday-note', '.gallery-section', '.notes-section', '.gift-section', '.footer'].forEach((selector, index) => {
             const element = document.querySelector(selector);
             if (!element) return;
 

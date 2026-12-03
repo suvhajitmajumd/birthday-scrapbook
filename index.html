@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Galada&family=Hind+Siliguri:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Bengali:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
 
@@ -139,14 +139,30 @@
     <main id="mainContent" class="main-content" hidden>
         <header class="hero">
             <div class="hero__inner">
-                <div class="hero__badge">🎂 Birthday scrapbook 🎂</div>
+                <div class="hero__badge">🎂 শুভ জন্মদিন 🎂</div>
                 <h1 class="hero__title">
-                    To my partner,<br>
-                    <span class="hero__title--highlight">my best friend</span>
+                    মিঠাই,<br>
+                    <span class="hero__title--highlight">My Best Friend</span>
                 </h1>
                 <p class="hero__subtitle">December 5th, 2026 — a day to celebrate you</p>
             </div>
         </header>
+
+        <!-- Birthday note — a breather between the greeting and the photos -->
+        <section class="birthday-note" aria-label="Birthday message">
+            <div class="container">
+                <article class="birthday-note__card">
+                    <div class="birthday-note__icon" aria-hidden="true">🎂</div>
+                    <h2 class="birthday-note__title">শুভ জন্মদিন, মিঠাই</h2>
+                    <p class="birthday-note__text">আজ সারা দিনটা তোমার। কোথাও যেতে হবে না, কিছুই করতে হবে না — শুধু হাসো, আর একটু বেশি হাসো। বাকিটা আমি দেখে নেব।
+
+তুমি হয়তো জানো না, তুমি আমার একেবরে সাধারণ দিনগুলোকেও অনেক রঙিন করে দাও। এমন অনেক ছোট্টো মুহূর্ত এখনো মনে আছে।
+
+তাই আজ এই ছোট্টো scrapbook টা তোমাকেই উৎসর্গ করলাম — আমাদের সব মুহূর্ত, সব কথা, সব হাসি এক জায়গায়। পড়ে দেখে বলো কেমন লাগলো।</p>
+                    <p class="birthday-note__sign">It’s your day, sweetheart 🎈 — Your Golu</p>
+                </article>
+            </div>
+        </section>
 
         <!-- Our memories — one collage grid; tap a photo to open the slideshow -->
         <section class="gallery-section" id="gallerySection" aria-label="Photo gallery">
@@ -158,7 +174,7 @@
                 <div class="gallery" id="gallery" role="list">
                     <!-- populated by JS -->
                 </div>
-                <p class="gallery-hint">Tap any photo to see it full size 💗</p>
+                <p class="gallery-hint">যেকোনো ছবিতে চাপ দিয়ো, পুরোটা দেখো 💗</p>
             </div>
         </section>
 

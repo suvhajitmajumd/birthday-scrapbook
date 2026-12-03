@@ -50,6 +50,60 @@
     font-style: italic;
 }
 
+/* ===== Birthday note — a breather between the greeting and the photos ===== */
+.birthday-note { padding: var(--space-lg) 0 var(--space-md); }
+
+.birthday-note__card {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    padding: clamp(var(--space-md), 4vw, var(--space-lg));
+    box-shadow: 0 14px 32px rgba(45, 27, 46, 0.10);
+    text-align: center;
+    overflow: hidden;
+}
+
+.birthday-note__icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: var(--space-sm);
+}
+
+.birthday-note__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--color-base-inverse);
+    margin-bottom: var(--space-sm);
+}
+
+.birthday-note__text {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.9;
+    color: var(--color-base-inverse);
+    white-space: pre-line;
+    text-wrap: pretty;
+}
+
+.birthday-note__sign {
+    margin-top: var(--space-md);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-accent-hover);
+}
+
+@media (max-width: 640px) {
+    .birthday-note__text { font-size: 1rem; line-height: 1.85; }
+}
+
 /* ===== Gallery — Scrapbook style (dimensional, tilted polaroids) ===== */
 .gallery-section {
     position: relative;
@@ -65,9 +119,12 @@
     font-family: var(--font-display);
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
     color: var(--color-base-inverse);
     margin-bottom: var(--space-sm);
     text-align: center;
+    text-wrap: balance;
 }
 
 .gallery-header {
@@ -76,7 +133,9 @@
 }
 
 .gallery-subtitle {
-    font-size: 1.125rem;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.7;
     color: var(--color-muted);
     font-style: italic;
     text-align: center;
@@ -143,7 +202,7 @@
     opacity: 1;
     transition: color var(--transition-base);
     line-height: 1.4;
-    min-height: 96px;
+    min-height: 76px;
 }
 
 .gallery-item__title {
@@ -206,6 +265,8 @@
     color: var(--color-muted);
     font-style: italic;
     font-size: var(--fs-sm);
+    font-family: var(--font-serif);
+    line-height: 1.6;
 }
 
 .gallery-placeholder {
@@ -439,6 +500,7 @@
     color: var(--color-muted);
     min-width: 56px;
     text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 .notes-hint {
@@ -447,6 +509,8 @@
     color: var(--color-muted);
     font-style: italic;
     font-size: var(--fs-sm);
+    font-family: var(--font-serif);
+    line-height: 1.6;
 }
 
 .note-card {
@@ -541,22 +605,28 @@
 .note-card__title {
     font-family: var(--font-display);
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--color-base-inverse);
     margin-bottom: var(--space-xs);
+    line-height: 1.15;
 }
 
 .note-card__excerpt {
     margin: var(--space-sm) 0 var(--space-md);
     font-family: var(--font-serif);
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.75;
     color: var(--color-muted);
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-wrap: pretty;
 }
+
+/* Bengali needs a little more air — the matras sit above and below the line,
+   so a tight line-height would clip them (handled on .letter__text below) */
 
 .note-card__footer {
     margin-top: auto;
@@ -702,6 +772,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-xs);
+    font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: 600;
     text-transform: uppercase;
@@ -715,6 +786,8 @@
     font-family: var(--font-display);
     font-size: clamp(1.75rem, 4vw, 2.5rem);
     font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
     color: var(--color-base-inverse);
     margin: var(--space-xs) 0 4px;
     padding-right: var(--space-xl);
@@ -727,12 +800,16 @@
 
 .letter__body { margin-top: var(--space-lg); }
 
+/* Bengali matras sit above and below the line — this line-height keeps them clear
+   and matches the ruled writing-paper lines below */
 .letter__text {
     font-family: var(--font-serif);
     font-size: 1.125rem;
     line-height: 2;
     color: var(--color-base-inverse);
     white-space: pre-line;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
     /* ruled writing-paper lines, aligned to the text baseline */
     background-image: repeating-linear-gradient(180deg, transparent 0 35px, rgba(214, 51, 132, 0.08) 35px 36px);
 }
@@ -817,6 +894,7 @@
     font-size: var(--fs-xs);
     color: var(--color-muted);
     letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 640px) {
@@ -854,9 +932,12 @@
 }
 
 .gift-card__description {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.7;
     color: var(--color-muted);
     margin-bottom: var(--space-lg);
-    font-size: 1.05rem;
+    text-wrap: pretty;
 }
 
 .gift-card__btn {
@@ -899,8 +980,10 @@
 }
 
 .gift-card__note {
+    font-family: var(--font-serif);
     margin-top: var(--space-md);
     font-size: var(--fs-sm);
+    line-height: 1.6;
     color: var(--color-muted);
     font-style: italic;
 }
@@ -915,12 +998,17 @@
 .footer__love {
     font-family: var(--font-display);
     font-size: 1.75rem;
-    color: var(--color-accent);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-accent-hover);
     margin-bottom: var(--space-xs);
+    text-wrap: balance;
 }
 
 .footer__signature {
+    font-family: var(--font-serif);
     font-size: var(--fs-sm);
+    line-height: 1.6;
     color: var(--color-muted);
     font-style: italic;
 }
