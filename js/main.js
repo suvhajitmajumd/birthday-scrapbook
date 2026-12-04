@@ -38,13 +38,22 @@ Your partner & best friend 💖`,
         },
         {
             type: 'memory',
-            title: 'Our favorite memory',
-            date: '2024-02-14',
-            text: `Remember our first date? 💕
+            title: 'Our favourite moment',
+            date: '2025-08-03',
+            text: `সত্যি বলছি জীবনেও ভুলব না এই দিনটার কথা,
+Maybe তুই যদি আমার birthday treat এর প্ল্যান না করতিস then, you and I would be stranger....
+And thank youuuuuuuu আমার সাথে যেতে না করিস নি বলাে।
+বাড়িতে এসে cobfusion e ছিলাম বরং বলা ভালো যে একটু ভয়ও পাচ্ছিলাম যদি আবারও সব এক রকম হয়ে যায়।
+যদি আবারও হার্ট করে ফেলি।।
 
-I was so nervous, but you made everything feel so natural. We talked for hours, lost track of time, and I knew right then — this was different. This was special.
+যাই হোক এত দিনে তুই আমার confusion clear করে ফেলেছিস, you are the perfect person for me. But এটা জানি না যে আমি perfect কিনা বা আমি তকে ঠিক কতটা সুখে রাখতে পারি।
 
-That night changed everything.`,
+
+Date: unknown
+
+Date টা আমার ঠিক মনে নেই but তোকে যে নূপুর টা দিয়েছিলাম ওই দিনটাও আমি কখনও ভুলব না। আমার কাউকে দেওয়া প্রথম এত সুন্দর gift. আর তোর reaction আমার সব থেকে প্রিয় reaction......
+
+Love you মিঠাই ❤️‍🩹❤️‍🩹`,
             image: null
         },
         {
